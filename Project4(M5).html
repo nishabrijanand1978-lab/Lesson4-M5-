@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Text Fixer Tool</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e9e1fa, #dceafa);
+            color: #563b83;
+        }
+
+        h1, h3 {
+            color: #563b83;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 2px solid #b9a5df;
+            border-radius: 15px;
+        }
+
+        .box {
+            background-color: #f5f0ff;
+            color: #563b83;
+            border: 1px dashed #a78bd2;
+        }
+
+        .btn-custom {
+            background-color: #8062b5;
+            color: white;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: #60438f;
+            color: white;
+        }
+
+        .text-muted {
+            color: #796b91 !important;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container py-4">
+
+    <h1 class="mb-1">My Text Fixer Tool 🛠️</h1>
+    <p class="text-muted mb-4">Discover data types, convert values, fix sentences and catch errors!</p>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="card-title">Discover Data Types 🔍</h3>
+
+            <p>Enter a value to discover its data type:</p>
+
+            <input type="text" id="userValue" class="form-control" placeholder="Enter a value">
+
+            <button class="btn btn-custom mt-3" onclick="discoverTypes()">Check Data Types</button>
+
+            <div id="dataTypeOutput" class="box p-3 mt-3 rounded">
+                Your data type results will appear here!
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="card-title">Value Converter 🔄</h3>
+            <button class="btn btn-custom" onclick="changeTypes()">Convert Values</button>
+            <div id="conversionOutput" class="box p-3 mt-3 rounded">
+                Your converted values will appear here!
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="card-title">Sentence Fixer ✏️</h3>
+            <p>Sentence: I love science because science is interesting.</p>
+            <button class="btn btn-custom" onclick="fixSentence()">Replace Word</button>
+            <div id="sentenceOutput" class="box p-3 mt-3 rounded">
+                Your fixed sentence will appear here!
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h3 class="card-title">Error Catcher ⚠️</h3>
+            <button class="btn btn-custom" onclick="testError()">Test Error Catcher</button>
+            <div id="errorOutput" class="box p-3 mt-3 rounded">
+                Your error handling result will appear here!
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function discoverTypes() {
+        var userInput = document.getElementById("userValue").value;
+        var checkedValue;
+
+        if (userInput == "") {
+            document.getElementById("dataTypeOutput").innerHTML =
+                "Please enter a value!";
+        }
+        else if (userInput == "true" || userInput == "false") {
+            checkedValue = (userInput == "true");
+        }
+        else if (!isNaN(userInput)) {
+            checkedValue = Number(userInput);
+        }
+        else {
+            checkedValue = userInput;
+        }
+
+        if (userInput != "") {
+            document.getElementById("dataTypeOutput").innerHTML =
+                "Your Value: " + userInput + "<br>" +
+                "Data Type: " + typeof checkedValue;
+        }
+    }
+
+    function changeTypes() {
+        var scoreText = "92";
+        var scoreNumber = Number(scoreText);
+        var studentAge = 14;
+        var ageText = String(studentAge);
+
+        document.getElementById("conversionOutput").innerHTML =
+            '"92" converted into a number: ' + scoreNumber + "<br>" +
+            "Type: " + typeof scoreNumber + "<br><br>" +
+            "14 converted into text: " + ageText + "<br>" +
+            "Type: " + typeof ageText;
+    }
+
+    function fixSentence() {
+        var sentence = "I love science because science is interesting.";
+        var fixedSentence = sentence.replace("science", "coding");
+
+        document.getElementById("sentenceOutput").innerHTML =
+            "Original Sentence: " + sentence + "<br><br>" +
+            "Fixed Sentence: " + fixedSentence;
+    }
+
+    function testError() {
+        try {
+            var totalScore = finalMarks + 10;
+            document.getElementById("errorOutput").innerHTML =
+                "Result: " + totalScore;
+        }
+        catch(error) {
+            document.getElementById("errorOutput").innerHTML =
+                "Oops! An error was caught: " + error.message;
+        }
+    }
+</script>
+
+</body>
+</html>
